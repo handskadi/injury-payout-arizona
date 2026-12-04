@@ -35,11 +35,24 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <head>
         {/* Google Tag Manager GTM-W8MNZ5SG (snippet as supplied, 4 Dec 2026). */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8MNZ5SG"></script>
+        {/* Second container GTM-TFGMKHJ6 (added 4 Dec 2026; same snippet, dataLayer set up once below). */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFGMKHJ6"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());`,
+          }}
+        />
+        {/* Microsoft Clarity znty3w9qqr (snippet as supplied, 4 Dec 2026). */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `(function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znty3w9qqr");`,
           }}
         />
       </head>
