@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
-import { homePath, formPath, type Locale } from "@/lib/i18n";
+import { formPath, type Locale } from "@/lib/i18n";
 import { evaluator, getEvaluatorState, useEvaluator } from "@/lib/evaluator/store";
 import type { Step } from "@/lib/evaluator/types";
 import { previousPath } from "@/lib/nav-history";
@@ -26,7 +26,8 @@ export function ReviewFlow({ urlStep, t, cats, lang }: { urlStep: UrlStep; t: Ev
   const go = (target: UrlStep, backwards: boolean) => {
     const href = formPath(lang, target);
     const prev = previousPath();
-    if (backwards && (prev === href || (target === 1 && prev === homePath(lang)))) router.back();
+    // Back always lands on the form step itself (also when step 1 was answered on the homepage).
+    if (backwards && prev === href) router.back();
     else if (backwards) router.replace(href);
     else router.push(href);
   };
