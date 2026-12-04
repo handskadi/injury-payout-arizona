@@ -122,7 +122,7 @@ export async function recordConversion(stage: Stage, c: ConversionInput): Promis
     sha256(c.phoneE164.trim()),
     c.gbraid ?? "",
     c.wbraid ?? "",
-    new Date().toISOString(),
+    "", // uploaded_at: left empty, filled by the Google Ads upload script once sent
   ];
   await sheets(`/values/${encodeURIComponent(`${stage}!A1`)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
     method: "POST",
