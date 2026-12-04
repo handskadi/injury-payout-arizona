@@ -4,6 +4,7 @@ import { getDictionary } from "@/dictionaries";
 import { hasLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
 import { SiteHeader } from "@/components/site-header";
+import { ZukoForm } from "@/components/client/zuko-form";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileActionBar } from "@/components/client/mobile-action-bar";
 import { Hero } from "@/components/sections/hero";
@@ -42,6 +43,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           }),
         }}
       />
+      <ZukoForm />
       <SiteHeader dict={dict} lang={lang} home />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero dict={dict} lang={lang} />

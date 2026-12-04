@@ -1,5 +1,6 @@
 "use client";
 
+import { trackZukoCompletion } from "@/lib/zuko";
 import { useSyncExternalStore } from "react";
 import type { CategoryId } from "@/content/categories";
 import { intakeMode } from "@/content/site";
@@ -280,6 +281,7 @@ export const evaluator = {
         if (!data.enquiryId) throw new Error("missing enquiry id");
         set({ phase: "done", enquiryId: data.enquiryId, direction: 1 });
         track({ name: "lead_submitted", enquiry_id: data.enquiryId });
+        trackZukoCompletion();
         return;
       }
       if (res.status === 422) {

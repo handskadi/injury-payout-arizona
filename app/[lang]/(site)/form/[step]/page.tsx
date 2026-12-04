@@ -6,6 +6,7 @@ import { fmt } from "@/lib/format";
 import { hasLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
 import { SiteHeader } from "@/components/site-header";
+import { ZukoForm } from "@/components/client/zuko-form";
 import { SiteFooter } from "@/components/site-footer";
 import { CallLink } from "@/components/client/call-link";
 import { ReviewFlow } from "@/components/evaluator/review-flow";
@@ -41,6 +42,7 @@ export default async function FormStep({ params }: PageProps<"/[lang]/form/[step
   const dict = getDictionary(lang);
   return (
     <>
+      <ZukoForm />
       <SiteHeader dict={dict} lang={lang} focused />
       <main id="main" tabIndex={-1} className="bg-surface outline-none">
         <div className="mx-auto max-w-2xl px-4 pt-5 pb-16 sm:pt-8">
