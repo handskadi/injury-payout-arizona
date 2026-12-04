@@ -5,7 +5,9 @@ import { evaluatorRules } from "@/content/rules";
 import { intakeMode } from "@/content/site";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale } from "@/lib/i18n";
-import { storeLead, sinkConfigured, type LeadRow } from "@/lib/intake/sink";
+import { recordAlertResult, storeLead, sinkConfigured, type LeadRow } from "@/lib/intake/sink";
+import { alertConfigured, sendToAlert } from "@/lib/intake/alert";
+import { recordConversion } from "@/lib/intake/sheet";
 import { buildTrackingRow } from "@/lib/intake/tracking";
 import { toE164 } from "@/lib/evaluator/phone";
 import { toIncidentDate, validateAll } from "@/lib/evaluator/validate";
@@ -125,11 +127,40 @@ async function handle(request: Request, key: string): Promise<Outcome> {
   };
   const tracking = buildTrackingRow(payload.tracking, request, startedAt, new Date());
 
+  let inserted: boolean;
   try {
-    await storeLead(lead, tracking);
+    inserted = await storeLead(lead, tracking);
   } catch (error) {
     console.error(JSON.stringify({ event: "enquiry_sink_failed", enquiryId, reason: (error as Error).message }));
     return { status: 502, body: { error: "intake_failed" } };
+  }
+
+  // Hand the new lead to Alert (Whyte Law's intake call centre). The lead is already
+  // stored, so an Alert failure is logged and recorded on the lead, never shown to the visitor.
+  if (inserted && alertConfigured()) {
+    const injury = getDictionary("en").categories[lead.category as keyof ReturnType<typeof getDictionary>["categories"]].label;
+    const alert = await sendToAlert(lead, injury, tracking.landing_url ? new URL(tracking.landing_url).host : null);
+    console.info(JSON.stringify({ event: alert.ok ? "alert_sent" : "alert_failed", enquiryId, alertLeadId: alert.leadId, message: alert.message }));
+    await recordAlertResult(enquiryId, { status: alert.ok ? "sent" : "failed", leadId: alert.leadId, message: alert.message });
+  }
+
+  // Google Ads offline conversion: "submitted" tab, only when the lead came from a Google ad click.
+  if (inserted) {
+    try {
+      const written = await recordConversion("submitted", {
+        enquiryId,
+        email: lead.email,
+        phoneE164: lead.phone_e164,
+        // This visit's click, else the first visit's click on this device.
+        gclid: click(tracking, "gclid") ?? tracking.first_gclid,
+        gbraid: click(tracking, "gbraid"),
+        wbraid: click(tracking, "wbraid"),
+        at: new Date(),
+      });
+      if (written) console.info(JSON.stringify({ event: "conversion_sheet_row", enquiryId, stage: "submitted" }));
+    } catch (error) {
+      console.error(JSON.stringify({ event: "conversion_sheet_failed", enquiryId, reason: (error as Error).message }));
+    }
   }
 
   console.info(JSON.stringify({ event: "enquiry_stored", enquiryId, language, category: values.category }));
@@ -162,6 +193,9 @@ function coerceValues(input: unknown): Values {
 }
 
 const tidy = (s: string) => s.trim().replace(/\s+/g, " ");
+
+/** A campaign column of the tracking row (they are keyed by parameter name). */
+const click = (t: object, key: string): string | null => ((t as Record<string, unknown>)[key] as string | null) ?? null;
 
 function rateLimited(ip: string, now: number): boolean {
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);

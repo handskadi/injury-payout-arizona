@@ -36,11 +36,11 @@ export const brand = {
 };
 
 /**
- * Authorised STAGING number (Final developer brief, p.01). Replace with the
- * approved live number before launch; every call link reads from here.
+ * Injury Payout's number, allocated by Alert (Josh, 2 Dec 2026). Every call
+ * link reads from here.
  */
 export const phone = {
-  display: "(917) 905-3630",
-  tel: "+19179053630",
-  isPlaceholder: true,
+  display: "(520) 338-8345",
+  tel: "+15203388345",
+  isPlaceholder: false,
 };
