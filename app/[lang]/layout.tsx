@@ -32,6 +32,17 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
   return (
     <html lang={localeTag[lang]} className={`${inter.variable} ${barlow.variable}`}>
+      <head>
+        {/* Google Tag Manager GTM-W8MNZ5SG (snippet as supplied, 4 Dec 2026). */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8MNZ5SG"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
