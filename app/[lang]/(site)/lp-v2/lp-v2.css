@@ -1,0 +1,1429 @@
+/*
+ * Landing page /lp-v2: the injury-payout-v2-demo design.
+ *
+ * Every rule is scoped to .lp2. Route CSS stays loaded after client-side
+ * navigation (a CTA → /form/1), so nothing here may touch other pages.
+ * Fonts are the site's next/font Inter and Barlow (same files as the demo).
+ * Breakpoints: 1200 / 1150 / 1000 / 995 / 760 / 375px, desktop first.
+ *
+ * Class names must not match Tailwind utilities (outline, block, hidden,
+ * flex…): the site's Tailwind scans these files and would add its utility
+ * styles on top. That is why the demo's .outline / .block are .ghost / .band.
+ */
+/* ── Base ──────────────────────────────────────────────────────── */
+
+/*
+ * The site's stylesheet (site.css + Tailwind preflight) sets page-wide
+ * defaults the demo doesn't have; the resets below restore the browser
+ * defaults the design was made with.
+ */
+html:has(.lp2) {
+  scroll-padding-top: 78px;
+  scroll-behavior: auto; /* site: smooth */
+}
+.lp2 {
+  --navy: #102b46;
+  --blue: #245cff;
+  --gold: #ffbe3d;
+  --pale: #f5f7fa;
+  --grey: #4b6075;
+  --border: #dce3ea;
+  color: var(--navy);
+  font-family: var(--font-inter), Arial, sans-serif;
+  line-height: normal; /* preflight: 1.5 */
+  -webkit-font-smoothing: auto; /* site: antialiased (thinner text on macOS) */
+  -moz-osx-font-smoothing: auto;
+  -webkit-tap-highlight-color: initial; /* preflight: transparent */
+}
+/* Site: amber selection. `revert` doesn't work in ::selection; this is the browser default. */
+.lp2 ::selection {
+  background-color: Highlight;
+  color: currentcolor;
+}
+.lp2 main {
+  outline: none;
+}
+/* Preflight resets heading weights; the design keeps the browser's bold h3. */
+.lp2 h3 {
+  font-weight: 700;
+}
+.lp2 button,
+.lp2 summary {
+  cursor: pointer;
+}
+.lp2 a,
+.lp2 button {
+  transition: background .14s, color .14s, box-shadow .14s, transform .14s;
+}
+.lp2 :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.lp2 .hero :focus-visible,
+.lp2 .dark :focus-visible,
+.lp2 footer :focus-visible {
+  outline-color: white;
+}
+.lp2 .wrap {
+  width: min(1180px, 88%);
+  margin: auto;
+}
+.lp2 .ico {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.24em;
+  height: 1.24em;
+  flex: none;
+}
+.lp2 h1,
+.lp2 h2 {
+  font: 800 clamp(3.5rem, 5.7vw, 5.15rem)/1.01 var(--font-barlow), Arial, sans-serif;
+  letter-spacing: -.026em;
+  text-wrap: balance;
+}
+.lp2 small {
+  font-size: .875rem;
+  display: block;
+  line-height: 1.58;
+  color: var(--grey);
+}
+.lp2 h2 {
+  font-size: clamp(2.25rem, 3.9vw, 3.6rem);
+  line-height: 1.06;
+}
+.lp2 h3 {
+  font-size: 1.25rem;
+  letter-spacing: -.025em;
+  margin-top: 12px;
+}
+.lp2 p {
+  font-size: 1.07rem;
+  line-height: 1.62;
+  color: var(--grey);
+  margin-top: 15px;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+
+.lp2 header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: white;
+  box-shadow: 0 1px 0 #102b4614;
+}
+.lp2 .top,
+.lp2 .tools,
+.lp2 .number,
+.lp2 .lang,
+.lp2 .actions,
+.lp2 nav,
+.lp2 .foottop,
+.lp2 .policies,
+.lp2 .cred,
+.lp2 .help,
+.lp2 .kicker,
+.lp2 .cta {
+  display: flex;
+  align-items: center;
+}
+.lp2 .top,
+.lp2 .foottop {
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 82px;
+}
+.lp2 .logo img {
+  width: 177px;
+  height: auto;
+  display: block;
+}
+.lp2 .tools {
+  gap: 24px;
+}
+.lp2 nav {
+  gap: 30px;
+}
+.lp2 nav a,
+.lp2 .lang {
+  font-weight: 600;
+  font-size: .95rem;
+}
+.lp2 nav a:hover,
+.lp2 .lang:hover,
+.lp2 .headcall:hover {
+  color: var(--blue);
+}
+.lp2 .lang,
+.lp2 .number {
+  gap: 9px;
+}
+.lp2 .number {
+  font-weight: 740;
+  white-space: nowrap;
+}
+.lp2 .headcall {
+  border-left: 1px solid var(--border);
+  padding: 4px 0 4px 24px;
+}
+.lp2 .headcall .ico,
+.lp2 .help .ico {
+  color: var(--blue);
+}
+.lp2 .top .cta {
+  min-height: 45px;
+  font-size: 1rem;
+  padding: 0 24px;
+}
+.lp2 footer .logo {
+  filter: brightness(0) invert(1);
+}
+.lp2 .foottop .lang {
+  margin-left: auto;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+
+.lp2 .cta,
+.lp2 .ghost {
+  min-height: 58px;
+  justify-content: center;
+  padding: 0 31px;
+  border-radius: 11px;
+  font-size: 1.125rem;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.lp2 .cta {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 790;
+}
+.lp2 .cta:hover {
+  background: #ffd16b;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px #0001;
+}
+.lp2 .ghost {
+  padding: 0 23px;
+  border: 1.5px solid #ffffff82;
+  color: white;
+}
+.lp2 .ghost:hover {
+  background: #fff1;
+  border-color: white;
+}
+.lp2 .actions {
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.lp2 .center :is(.actions,
+.kicker) {
+  justify-content: center;
+}
+.lp2 #results .cta {
+  margin: auto;
+}
+.lp2 .finish .actions {
+  margin-top: 25px;
+}
+.lp2 #results .cta {
+  margin: auto;
+}
+.lp2 #results .pager+.cta {
+  margin-top: 16px;
+}
+
+/* ── Hero ──────────────────────────────────────────────────────── */
+
+.lp2 .life img,
+.lp2 .profile img {
+  height: auto;
+}
+.lp2 .hero,
+.lp2 .dark {
+  background: var(--navy);
+  color: white;
+}
+.lp2 .hero {
+  overflow: hidden;
+}
+.lp2 .intro {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  align-items: center;
+  padding: clamp(50px, 4.5vw, 72px) 0;
+  position: relative;
+  isolation: isolate;
+}
+.lp2 .kicker {
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: .095em;
+  font-weight: 760;
+  font-size: .855rem;
+  color: var(--blue);
+  margin-bottom: 18px;
+}
+.lp2 .hero .kicker,
+.lp2 .dark .kicker,
+.lp2 em {
+  color: var(--gold);
+  font-style: normal;
+}
+.lp2 .kicker:before {
+  content: "";
+  width: 36px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 4px;
+}
+.lp2 .hero h1 {
+  letter-spacing: -.022em;
+}
+.lp2 .lead {
+  margin: 23px 0 29px;
+  max-width: 525px;
+  font-size: clamp(1.09rem, 1.42vw, 1.22rem);
+  color: #e2e8ee;
+  line-height: 1.54;
+  text-wrap: pretty;
+}
+.lp2 .life {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.lp2 .life img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.06;
+  object-fit: cover;
+}
+.lp2 .life a {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 15% 6% 5%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(transparent, #041728ef);
+}
+.lp2 .life a span {
+  color: var(--gold);
+  font-size: 1.55em;
+}
+.lp2 .life a:hover {
+  text-decoration: underline;
+}
+.lp2 .payouts .kicker {
+  margin-bottom: 12px;
+}
+.lp2 .reviewHead .kicker {
+  margin-bottom: 12px;
+}
+
+/* ── Trust bar ─────────────────────────────────────────────────── */
+
+.lp2 .trust {
+  border-bottom: 1px solid var(--border);
+  padding: 34px 0;
+}
+.lp2 .four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.lp2 .four>div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 4px 10px;
+}
+.lp2 .four>div+div {
+  border-left: 1px solid var(--border);
+}
+.lp2 .four .ico {
+  color: var(--blue);
+  width: 36px;
+  height: 36px;
+}
+.lp2 .four span {
+  display: block;
+  color: var(--grey);
+  font-size: .91rem;
+  margin-top: 5px;
+}
+
+/* ── Shared section layout ─────────────────────────────────────── */
+
+.lp2 .band {
+  padding: 80px 0;
+}
+.lp2 .soft {
+  background: var(--pale);
+}
+.lp2 .center {
+  text-align: center;
+}
+.lp2 .sub {
+  max-width: 655px;
+  margin: 15px auto 0;
+}
+.lp2 .thirds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+.lp2 .split {
+  display: grid;
+  grid-template-columns: 38% 55%;
+  justify-content: space-between;
+}
+.lp2 .dark .thirds {
+  gap: 45px;
+}
+.lp2 .dark .thirds p {
+  margin-top: 7px;
+  font-size: 1rem;
+}
+.lp2 .payouts .sub {
+  max-width: 850px;
+  text-wrap: balance;
+  margin-top: 12px;
+}
+
+/* ── Past settlements ──────────────────────────────────────────── */
+
+.lp2 #results small {
+  max-width: 690px;
+  margin: 22px auto 29px;
+}
+.lp2 .payouts {
+  --per: 3; /* cards in view */
+  position: relative;
+  isolation: isolate;
+  padding: 54px 0 52px;
+  --gap: 20px;
+}
+.lp2 .payouts:before {
+  content: '';
+  position: absolute;
+  inset: 31% 0 0;
+  background: var(--blue);
+  clip-path: polygon(0 27%, 100% 0, 100% 100%, 0 100%);
+  z-index: -1;
+}
+.lp2 .reel {
+  position: relative;
+  margin-top: 34px;
+}
+.lp2 .window {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  border-radius: 16px;
+}
+.lp2 .window:active {
+  cursor: grabbing;
+}
+.lp2 .belt {
+  /* The first card is the previous one, parked out of view. */
+  transform: translateX(calc((100% + var(--gap)) / var(--per) * -1));
+  display: flex;
+  gap: var(--gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.lp2 .win {
+  flex: 0 0 calc((100% - 2 * var(--gap))/3);
+  min-width: 0;
+  text-align: left;
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+}
+.lp2 .duo {
+  display: flex;
+  gap: 3px;
+  aspect-ratio: 1.48;
+  position: relative;
+  background: white;
+}
+.lp2 .duo img {
+  display: block;
+  width: calc(50% - 1.5px);
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.lp2 .winText {
+  padding: 0 6.5% 23px;
+  position: relative;
+}
+.lp2 .winText b {
+  display: table;
+  position: relative;
+  margin: -20px 0 3px -4px;
+  border: 4px solid white;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: clamp(.8rem, 1.13vw, .975rem);
+  line-height: 1.2;
+  background: var(--gold);
+  letter-spacing: -.02em;
+}
+.lp2 .winText strong {
+  display: block;
+  font: 800 clamp(2.5rem, 4.6vw, 4.1rem)/1.03 var(--font-barlow), Arial, sans-serif;
+  letter-spacing: -.024em;
+}
+.lp2 .category {
+  margin-top: 7px;
+  font-size: clamp(1rem, 1.42vw, 1.18rem);
+  font-weight: 610;
+  letter-spacing: -.018em;
+}
+.lp2 .cycle {
+  position: absolute;
+  top: 32%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--navy);
+  box-shadow: 0 4px 16px #00112e42;
+}
+.lp2 .cycle:hover {
+  color: var(--blue);
+  background: #f6f8fc;
+}
+.lp2 .previous {
+  left: -24px;
+}
+.lp2 .next {
+  right: -24px;
+}
+.lp2 .pager,
+.lp2 .ticks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lp2 .pager {
+  margin: 9px auto 0;
+  gap: 10px;
+  color: white;
+}
+.lp2 .ticks button {
+  width: 28px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.lp2 .ticks button:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: #ffffff90;
+  border-radius: 9px;
+}
+.lp2 .ticks button[aria-pressed=true]:before {
+  width: 22px;
+  background: var(--gold);
+}
+.lp2 .tally {
+  font-size: .86rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.lp2 .audible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lp2 #results small {
+  margin: 4px auto 22px;
+  color: white;
+  text-wrap: balance;
+}
+.lp2 #results :focus-visible {
+  outline-color: var(--navy);
+  box-shadow: 0 0 0 4px white;
+}
+.lp2 .pager {
+  min-height: 40px;
+}
+
+/* ── Reviews ───────────────────────────────────────────────────── */
+
+.lp2 .voices {
+  padding: 62px 0 45px;
+  background: var(--pale);
+}
+.lp2 .reviewHead,
+.lp2 .score div,
+.lp2 .goldStars,
+.lp2 .quotes figcaption {
+  display: flex;
+  align-items: center;
+}
+.lp2 .reviewHead {
+  justify-content: space-between;
+  gap: 24px;
+}
+.lp2 .score {
+  flex: none;
+  display: grid;
+  gap: 4px;
+  font-size: .95rem;
+  color: var(--grey);
+  font-weight: 540;
+}
+.lp2 .score div {
+  gap: 14px;
+  color: var(--navy);
+}
+.lp2 .score strong {
+  font: 800 2.7rem/1 var(--font-barlow), sans-serif;
+}
+.lp2 .score strong span {
+  font-size: 1.55rem;
+}
+.lp2 .goldStars {
+  gap: 2px;
+  color: var(--gold);
+}
+.lp2 .goldStars svg {
+  width: 26px;
+  height: 26px;
+}
+.lp2 .goldStars svg:last-child {
+  clip-path: inset(0 12% 0 0);
+}
+.lp2 .quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 31px;
+  gap: 19px;
+}
+.lp2 .quotes figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 17px;
+  padding: 26px;
+  border: 1px solid var(--border);
+}
+.lp2 .quotation {
+  font: 700 4.8rem/.97 Georgia, serif;
+  color: var(--blue);
+  height: 38px;
+}
+.lp2 .quotes blockquote {
+  font-size: clamp(1.15rem, 1.58vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -.022em;
+  margin: 5px 0 25px;
+  text-wrap: pretty;
+}
+.lp2 .quotes figcaption {
+  gap: 12px;
+  margin-top: auto;
+}
+.lp2 .initials {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--navy);
+  color: white;
+  font-size: .875rem;
+  border-radius: 50%;
+  font-weight: 650;
+}
+.lp2 .quotes figcaption div span {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--grey);
+  margin-top: 3px;
+}
+.lp2 .origin {
+  text-align: center;
+  font-size: .9rem;
+  margin-top: 21px;
+}
+
+/* ── Injury types ──────────────────────────────────────────────── */
+
+.lp2 .help {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 27px;
+}
+.lp2 .options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.lp2 .pick {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 685;
+  border: 1.5px solid #cbd5df;
+  border-radius: 12px;
+  text-align: left;
+  padding: 15px 18px;
+  min-height: 68px;
+  letter-spacing: -.02em;
+}
+.lp2 .pick:last-child {
+  grid-column: 1/-1;
+}
+.lp2 .pick .ico,
+.lp2 .cred .ico,
+.lp2 summary .ico {
+  width: 25px;
+  height: 25px;
+  color: var(--blue);
+}
+.lp2 .pick:hover {
+  box-shadow: 0 0 0 1px var(--blue);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ── How it works ──────────────────────────────────────────────── */
+
+.lp2 .dark p {
+  color: #d5dfe9;
+}
+.lp2 .round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font: 800 1.35rem var(--font-barlow);
+}
+
+/* ── Attorney ──────────────────────────────────────────────────── */
+
+.lp2 .profile {
+  display: flex;
+  gap: 7%;
+  align-items: center;
+  justify-content: center;
+}
+.lp2 .profile img {
+  width: 29%;
+  max-width: 320px;
+  border-radius: 18px;
+}
+.lp2 .profile>div {
+  max-width: 600px;
+}
+.lp2 .cred {
+  gap: 12px;
+  margin-top: 23px;
+}
+
+/* ── FAQs ──────────────────────────────────────────────────────── */
+
+.lp2 .questions {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.lp2 .questions details {
+  padding: 0 25px;
+}
+.lp2 .questions details+details {
+  border-top: 1px solid var(--border);
+}
+.lp2 summary {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 680;
+  list-style: none;
+  min-height: 68px;
+  padding: 14px 0;
+}
+.lp2 summary::-webkit-details-marker {
+  display: none;
+}
+.lp2 details[open] summary svg {
+  transform: rotate(45deg);
+}
+.lp2 .questions p {
+  margin: 0 0 20px;
+  font-size: 1rem;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+
+.lp2 footer {
+  padding: 30px 0 45px;
+  background: #091e33;
+  color: white;
+}
+.lp2 .foottop {
+  justify-content: start;
+  gap: 30px;
+}
+.lp2 footer p,
+.lp2 .policies {
+  font-size: .87rem;
+  color: #cfdae4;
+}
+.lp2 .policies {
+  margin-top: 23px;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.lp2 .policies a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Mobile CTA bar ────────────────────────────────────────────── */
+
+.lp2 .dock {
+  display: none;
+}
+
+
+@media (max-width: 1150px) {
+  /* Base */
+  .lp2 .wrap {
+    width: 91%;
+  }
+
+  /* Header */
+  .lp2 nav,
+  .lp2 .tools {
+    gap: 17px;
+  }
+  .lp2 .top .logo img {
+    width: 156px;
+  }
+  .lp2 .headcall {
+    padding-left: 15px;
+  }
+
+  /* Buttons */
+  .lp2 .actions>.cta,
+  .lp2 .actions .ghost {
+    font-size: 1.02rem;
+    padding: 0 19px;
+  }
+
+  /* Hero */
+  .lp2 .intro {
+    grid-template-columns: 55% 45%;
+  }
+  .lp2 .copy {
+    padding-right: 16px;
+  }
+
+  /* Trust bar */
+  .lp2 .four>div {
+    gap: 10px;
+  }
+  .lp2 .four span {
+    font-size: .82rem;
+  }
+  .lp2 .four .ico {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Injury types */
+  .lp2 .pick {
+    padding: 13px;
+    gap: 9px;
+  }
+}
+
+@media (min-width: 996px) and (max-width: 1200px) {
+  /* Header */
+  .lp2 nav {
+    gap: 12px;
+  }
+  .lp2 .top {
+    gap: 12px;
+  }
+  .lp2 .tools {
+    gap: 12px;
+  }
+  .lp2 nav a,
+  .lp2 .lang {
+    font-size: .875rem;
+  }
+  .lp2 .top .cta {
+    padding: 0 14px;
+  }
+  .lp2 .top .logo img {
+    width: 142px;
+  }
+  .lp2 .headcall {
+    padding-left: 9px;
+    font-size: .93rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  /* Reviews */
+  .lp2 .quotes {
+    gap: 12px;
+  }
+  .lp2 .quotes figure {
+    padding: 18px;
+  }
+  .lp2 .quotes figcaption {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .lp2 .initials {
+    height: 34px;
+    width: 34px;
+  }
+}
+
+@media (max-width: 995px) {
+  /* Header */
+  .lp2 nav {
+    display: none;
+  }
+
+  /* Buttons */
+  .lp2 .actions {
+    gap: 12px;
+  }
+  .lp2 .copy .ghost {
+    border: 0;
+    padding: 0 2px;
+    min-height: 40px;
+  }
+
+  /* Hero */
+  .lp2 .hero h1 {
+    font-size: 5.95vw;
+  }
+
+  /* Trust bar */
+  .lp2 .four>div {
+    flex-direction: column;
+    text-align: center;
+  }
+  .lp2 .four>div b {
+    font-size: .95rem;
+  }
+
+  /* Shared section layout */
+  .lp2 .split {
+    grid-template-columns: 34% 62%;
+  }
+  .lp2 .band {
+    padding: 56px 0;
+  }
+  .lp2 .dark .thirds {
+    gap: 25px;
+  }
+
+  /* Past settlements */
+  .lp2 .payouts {
+    --gap: 15px;
+    --per: 2;
+    padding: 54px 0 52px; /* keeps its own padding over .band's above */
+  }
+  .lp2 .win {
+    flex-basis: calc((100% - var(--gap))/2);
+  }
+  .lp2 .winText strong {
+    font-size: 6.5vw;
+  }
+
+  /* Injury types */
+  .lp2 .pick {
+    font-size: .94rem;
+  }
+
+  /* Attorney */
+  .lp2 .profile img {
+    width: 35%;
+  }
+  .lp2 .profile {
+    gap: 5%;
+  }
+}
+
+@media (max-width: 760px) {
+
+  /* Base */
+  html:has(.lp2) {
+    scroll-padding-top: 66px;
+  }
+  .lp2 .wrap {
+    width: 90%;
+  }
+
+  /* Header */
+  .lp2 .top {
+    min-height: 66px;
+    gap: 10px;
+  }
+  .lp2 .top .cta {
+    display: none;
+  }
+  .lp2 .top .logo img {
+    width: 146px;
+  }
+  .lp2 .headcall {
+    padding: 0;
+    border: 0;
+  }
+  .lp2 .headcall span,
+  .lp2 .mobilecall span {
+    display: none;
+  }
+  .lp2 .headcall .ico,
+  .lp2 .mobilecall .ico {
+    width: 22px;
+    height: 22px;
+    color: var(--navy);
+  }
+  .lp2 .headcall,
+  .lp2 .mobilecall {
+    background: var(--pale);
+    width: 41px;
+    height: 41px;
+    border-radius: 100%;
+    justify-content: center;
+  }
+  .lp2 .lang {
+    font-size: .875rem;
+    gap: 5px;
+    min-height: 42px;
+  }
+  .lp2 .tools {
+    gap: 14px;
+  }
+  .lp2 .foottop .logo img {
+    width: 150px;
+  }
+  .lp2 .mobilecall {
+    height: 53px;
+    width: 60px;
+    border-radius: 10px;
+    flex: none;
+  }
+
+  /* Buttons */
+  .lp2 .actions {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .lp2 .cta,
+  .lp2 .actions>.cta,
+  .lp2 .actions>.ghost {
+    width: 100%;
+    min-height: 53px;
+    font-size: 1.07rem;
+  }
+  .lp2 .copy .ghost {
+    min-height: 39px;
+  }
+  .lp2 .finish .actions {
+    gap: 13px;
+  }
+  .lp2 .hero .actions {
+    gap: 3px;
+  }
+  .lp2 .hero .actions .ghost {
+    min-height: 44px;
+  }
+  .lp2 #results .cta {
+    display: none;
+  }
+
+  /* Hero */
+  .lp2 .intro {
+    display: flex;
+    flex-direction: column;
+    padding: 37px 0 40px;
+    align-items: start;
+  }
+  .lp2 .copy {
+    padding: 0;
+    max-width: 530px;
+    margin: auto;
+    width: 100%;
+  }
+  .lp2 .hero h1 {
+    font-size: clamp(2.45rem, 10.9vw, 3.85rem);
+    line-height: 1.02;
+  }
+  .lp2 .lead {
+    font-size: 1.035rem;
+    line-height: 1.5;
+    margin: 16px 0 21px;
+  }
+  .lp2 .kicker {
+    font-size: .77rem;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .lp2 .kicker:before {
+    width: 26px;
+  }
+  .lp2 .profile .kicker {
+    display: block;
+  }
+  .lp2 .hero h1:lang(es) {
+    font-size: clamp(2rem, 9.4vw, 3.4rem);
+  }
+  .lp2 .intro {
+    padding-top: 24px;
+  }
+  .lp2 .hero .kicker {
+    margin-bottom: 10px;
+  }
+  .lp2 .lead {
+    margin: 12px 0 15px;
+  }
+  .lp2 .life {
+    width: min(100%, 530px);
+    margin: 22px auto 0;
+    border-radius: 16px;
+  }
+  .lp2 .life img {
+    aspect-ratio: 1.6;
+    object-position: 50% 27%;
+  }
+  .lp2 .life a {
+    padding: 12% 6% 4%;
+  }
+  .lp2 .payouts .kicker {
+    justify-content: center;
+  }
+  .lp2 .payouts .kicker:before {
+    display: none;
+  }
+
+  /* Trust bar */
+  .lp2 .four {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 0;
+  }
+  .lp2 .four>div:nth-child(3) {
+    border: none;
+  }
+  .lp2 .four>div {
+    padding: 0 4px;
+  }
+  .lp2 .four span {
+    margin-top: 3px;
+  }
+  .lp2 .trust {
+    padding: 24px 0;
+  }
+  .lp2 .four .ico {
+    width: 27px;
+    height: 27px;
+  }
+
+  /* Shared section layout */
+  .lp2 .thirds,
+  .lp2 .split {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lp2 .split {
+    gap: 26px;
+  }
+  .lp2 .band {
+    padding: 44px 0;
+  }
+  .lp2 .thirds {
+    margin-top: 24px;
+  }
+  .lp2 .sub,
+  .lp2 p {
+    font-size: 1rem;
+  }
+  .lp2 .dark .thirds>div {
+    display: grid;
+    column-gap: 14px;
+    grid-template-columns: 39px 1fr;
+  }
+  .lp2 .thirds h3 {
+    margin: 5px 0 0;
+    font-size: 1.11rem;
+  }
+  .lp2 .payouts .sub {
+    line-height: 1.45;
+    font-size: .96rem;
+  }
+
+  /* Past settlements */
+  .lp2 .payouts {
+    --per: 1;
+    padding: 37px 0 42px;
+  }
+  .lp2 .payouts .wrap {
+    max-width: 460px;
+  }
+  .lp2 .reel {
+    margin-top: 23px;
+  }
+  .lp2 .win {
+    flex-basis: 100%;
+  }
+  .lp2 .winText {
+    padding-bottom: 19px;
+  }
+  .lp2 .winText strong {
+    font-size: min(14vw, 4rem);
+  }
+  .lp2 .category {
+    font-size: 1.07rem;
+  }
+  .lp2 .duo {
+    aspect-ratio: 1.52;
+  }
+  .lp2 .cycle {
+    width: 43px;
+    height: 43px;
+  }
+  .lp2 .previous {
+    left: -12px;
+  }
+  .lp2 .next {
+    right: -12px;
+  }
+  .lp2 .ticks button {
+    width: 25px;
+  }
+  .lp2 .pager {
+    margin-top: 5px;
+  }
+  .lp2 #results small {
+    margin: 1px auto 17px;
+    line-height: 1.45;
+  }
+  .lp2 .payouts:before {
+    inset: 39% 0 0;
+  }
+  .lp2 #results small {
+    margin-bottom: 0;
+  }
+  .lp2 .payouts {
+    padding-bottom: 32px;
+  }
+  .lp2 .payouts .wrap {
+    overflow-anchor: none;
+  }
+
+  /* Reviews */
+  .lp2 .voices {
+    padding: 30px 0 28px;
+  }
+  .lp2 .reviewHead {
+    display: block;
+  }
+  .lp2 .score {
+    margin-top: 16px;
+    gap: 2px;
+    width: fit-content;
+  }
+  .lp2 .score strong {
+    font-size: 2.15rem;
+  }
+  .lp2 .goldStars svg {
+    width: 21px;
+    height: 21px;
+  }
+  .lp2 .score>span {
+    font-size: .875rem;
+  }
+  .lp2 .quotes {
+    margin-top: 22px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .lp2 .quotes figure {
+    padding: 16px 18px 16px 49px;
+    position: relative;
+    border-radius: 14px;
+  }
+  .lp2 .quotation {
+    position: absolute;
+    top: 17px;
+    left: 14px;
+    font-size: 3.6rem;
+  }
+  .lp2 .quotes blockquote {
+    margin: 0 0 13px;
+    font-size: 1.08rem;
+    line-height: 1.36;
+  }
+  .lp2 .quotes figcaption {
+    align-items: center;
+    font-size: .95rem;
+  }
+  .lp2 .quotes figcaption div span {
+    margin-top: 2px;
+  }
+  .lp2 .origin {
+    font-size: .875rem;
+    margin-top: 12px;
+  }
+  .lp2 .voices .wrap {
+    overflow-anchor: none;
+  }
+
+  /* Injury types */
+  .lp2 .options {
+    gap: 10px;
+  }
+  .lp2 .pick {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 7px;
+    position: relative;
+    padding: 14px 6px;
+  }
+  .lp2 .pick:last-child {
+    flex-direction: row;
+    min-height: 53px;
+  }
+  .lp2 .help {
+    font-size: .95rem;
+  }
+
+  /* How it works */
+  .lp2 .round {
+    width: 39px;
+    height: 39px;
+    grid-row: 1/3;
+  }
+
+  /* Attorney */
+  .lp2 .profile {
+    display: block;
+  }
+  .lp2 .profile img {
+    float: right;
+    margin: 0 0 16px 12px;
+    width: 26%;
+    border-radius: 12px;
+  }
+  .lp2 .profile h3 {
+    font-size: 1rem;
+  }
+  .lp2 .profile p {
+    clear: both;
+  }
+
+  /* FAQs */
+  .lp2 .questions details {
+    padding: 0 17px;
+  }
+  .lp2 .questions summary {
+    font-size: .96rem;
+  }
+  .lp2 .questions {
+    scroll-margin-bottom: 90px;
+  }
+  .lp2 summary {
+    scroll-margin-bottom: 90px;
+  }
+
+  /* Footer */
+  .lp2 .foottop {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .lp2 .policies {
+    gap: 14px;
+  }
+
+  /* Mobile CTA bar */
+  .lp2 .dock.show {
+    display: flex;
+    position: fixed;
+    z-index: 4;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 5% calc(10px + env(safe-area-inset-bottom));
+    background: white;
+    box-shadow: 0 -2px 16px #102b461a;
+    gap: 13px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 375px) {
+  /* Header */
+  .lp2 .top .logo img {
+    width: 129px;
+  }
+  .lp2 .tools {
+    gap: 10px;
+  }
+  .lp2 .headcall {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Hero */
+  .lp2 .lead {
+    font-size: 1rem;
+  }
+  .lp2 .hero h1 {
+    font-size: 10.9vw;
+  }
+  .lp2 .kicker {
+    font-size: .71rem;
+  }
+
+  /* Injury types */
+  .lp2 .pick {
+    font-size: .875rem;
+  }
+  .lp2 .help {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 761px) {
+  /* Hero */
+  .lp2 .hero h1:lang(es) {
+    font-size: clamp(2.9rem, 5vw, 4.55rem);
+  }
+}
+
